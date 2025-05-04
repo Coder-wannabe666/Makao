@@ -17,9 +17,12 @@ set_Suit
 set_Val
 executeEffect
 
+TestCard, dziedziczy po Card
+klasa testowa
 
 BasicCard, dziedziczy po Card
-
+metody:
+executeEffect
 
 Card_2, dziedziczy po Card
 metody:
@@ -69,6 +72,11 @@ cards_in_hand
 name
 metody:
 say_makao
+set_name
+get_name
+get_hand_size
+add_to_hand
+play_a_card
 
 Game:
 atrybuty:
@@ -76,6 +84,7 @@ players
 stack
 metody:
 start_game
+forceNextPlayerToDraw
 
 Podział obowiązków:
 Backend: Bartłomiej Chojnowski
@@ -84,12 +93,13 @@ Frontend: Wiktor Trawiński
 Zestaw Zadań do wykonania:
 Backend:
 Zrobienie klasy Card
+Zrobienie wstępnej klasy Game
 Zrobienie wstępnej klasy Player
 Zrobienie wstępnej klasy Cardstack
 Dodanie róznych klas dziedziczących po Card
 Uzupełnienie Player i Cardstack
 Frontend:
-Zrobienie wstępnej klasy Game
+Rozszerzenie klasy Game
 Wyświetlenie karty
 Wyświetlenie stosu
 Wyświetlenie kart na ręce
