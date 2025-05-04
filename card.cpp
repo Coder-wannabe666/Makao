@@ -37,12 +37,12 @@ void Card::set_Suit(Suit suit_set){
         suit_set != Suit::Trefl && suit_set != Suit::Pik) {
         throw InvalidSuitException();
     }
-    suit = suit_set;
+    this->suit = suit_set;
 }
 
 void Card::set_Val(int val) {
     if (val < 1 || val > 13) {
         throw InvalidCardValueException();
     }
-    value = val;
+    this->value = val;
 }
