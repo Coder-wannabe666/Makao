@@ -8,11 +8,18 @@ graczy może być od 2 do 4 w tym 1 do 3 to boty, oraz zrobienie GUI
 
 Card:
 atrybuty:
-color
-sign
+value
+suit
 metody:
-setter
-getter
+returnVal
+returnSuit
+set_Suit
+set_Val
+executeEffect
+
+
+BasicCard, dziedziczy po Card
+
 
 Card_2, dziedziczy po Card
 metody:
@@ -92,3 +99,7 @@ Milestones:
 Możliwość rozegrania gry
 Możliowość rozegrania gry z GUI
 
+1-Kier
+2-Karo
+3-Trefl
+4-Pik
