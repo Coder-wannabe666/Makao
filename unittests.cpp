@@ -92,8 +92,71 @@ TEST_F(PlayerTest, PlayCardReducesHandSize) {
 
 TEST_F(PlayerTest, PlayCardThrowsOnInvalidIndex) {
     EXPECT_THROW(player->play_a_card(0), out_of_range);
-    player->add_to_hand(std::make_unique<Card2>(Suit::Kier));
+    player->add_to_hand(make_unique<Card2>(Suit::Kier));
     EXPECT_THROW(player->play_a_card(1), out_of_range);
+}
+
+class CardStackTest : public ::testing::Test {
+    protected:
+        void SetUp() override {
+            card1 = make_unique<TestCard>(Suit::Kier, 5);
+            card2 = make_unique<TestCard>(Suit::Karo, 7);
+            card3 = make_unique<TestCard>(Suit::Trefl, 9);
+        }
+
+        CardStack stack;
+        unique_ptr<Card> card1;
+        unique_ptr<Card> card2;
+        unique_ptr<Card> card3;
+};
+
+TEST_F(CardStackTest, InitialStackIsEmpty) {
+    ASSERT_EQ(stack.get_stack_size(), 0);
+}
+
+TEST_F(CardStackTest, AddCardIncreasesSize) {
+    stack.add_card(move(card1));
+    ASSERT_EQ(stack.get_stack_size(), 1);
+}
+
+TEST_F(CardStackTest, DeleteByIdRemovesCard) {
+    stack.add_card(move(card1));
+    stack.add_card(move(card2));
+    auto removed_card = stack.delete_by_id(0);
+    ASSERT_EQ(stack.get_stack_size(), 1);
+    ASSERT_EQ(removed_card->returnVal(), 5);
+}
+
+TEST_F(CardStackTest, DeleteByIdThrowsOnInvalidIndex) {
+    EXPECT_THROW(stack.delete_by_id(-1), invalid_argument);
+    EXPECT_THROW(stack.delete_by_id(0), invalid_argument);
+}
+
+TEST_F(CardStackTest, GetCardByIdReturnsCorrectCard) {
+    stack.add_card(move(card1));
+    auto retrieved_card = stack.get_card_by_id(0);
+    ASSERT_EQ(retrieved_card->returnVal(), 5);
+    ASSERT_EQ(stack.get_stack_size(), 1);
+}
+
+TEST_F(CardStackTest, DeleteFromTopRemovesFirstCard) {
+    stack.add_card(move(card1));
+    stack.add_card(move(card2));
+    auto top_card = stack.delete_from_the_top();
+    ASSERT_EQ(top_card->returnVal(), 5);
+    ASSERT_EQ(stack.get_stack_size(), 1);
+}
+
+TEST_F(CardStackTest, SetAndGetCardStack) {
+    vector<unique_ptr<Card>> cards;
+    cards.push_back(make_unique<TestCard>(Suit::Pik, 10));
+    cards.push_back(make_unique<TestCard>(Suit::Trefl, 8));
+
+    stack.setCardStack(move(cards));
+    auto retrieved_stack = stack.getCardStack();
+
+    ASSERT_EQ(retrieved_stack.size(), 2);
+    ASSERT_EQ(retrieved_stack[0]->returnVal(), 10);
 }
 
 int main(int argc, char **argv) {

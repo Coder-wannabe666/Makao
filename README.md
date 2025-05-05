@@ -8,25 +8,32 @@ graczy może być od 2 do 4 w tym 1 do 3 to boty, oraz zrobienie GUI
 
 Card:
 atrybuty:
-value
-suit
+int value - Wartość od 1 do 13, 1 As 2-10 analogicznie do kart, 11 walet, 12 Królowa, 13 Król
+Suit suit - 1-Kier 2-Karo 3-Trefl 4-Pik
 metody:
-returnVal
-returnSuit
-set_Suit
-set_Val
-executeEffect
+int returnVal() - zwraca wartość karty
+Suit returnSuit() - zwraca suit
+void set_Suit(Suit suit_set) - ustawia suit
+void set_Val(int value) - ustawia wartość karty
+virtual void executeEffect(class Game& game) = 0 - wywołuje efekt
 
 TestCard, dziedziczy po Card
 klasa testowa
+void executeEffect(Game& game) override {} -pusty execute effect
 
 BasicCard, dziedziczy po Card
+template <int Value, Suit SuitType> - template do tworzenia BasicCard
+Value od 5 do 10
 metody:
-executeEffect
+void executeEffect(class Game& game) override {} - pusty execute effect
 
 Card_2, dziedziczy po Card
+Value = 2
 metody:
-add_2
+void Card2::executeEffect(Game& game){
+    game.forceNextPlayerToDraw(2);
+} - wywołanie forceNextPlayerToDraw
+void set_Val(int val) = delete;
 
 Card_3, dziedziczy po Card
 metody:
@@ -58,25 +65,27 @@ change_color
 
 Card_stack:
 atrybuty:
-current_cards
+vector<unique_ptr<Card>> cards_in_stack - karty na stosie
 metody:
-setter całej tablicy
-getter całej tablicy
-add_card
-delete_by_id
-getter karty konkretnej
+void setCardStack(vector<unique_ptr<Card>> array_) - ustawia karty na stosie na konkretny vector
+vector<unique_ptr<Card>> getCardStack() - zwraca stos kart
+void add_card(unique_ptr<Card> card) - dodaje kartę na stos
+unique_ptr<Card> delete_by_id(int id) - usuwanie karty z  stosu kart po id
+unique_ptr<Card> get_card_by_id(int id) - zwracanie karty z stosu po ID
+size_t get_stack_size() const - zwraca wielkość stosu
+unique_ptr<Card> delete_from_the_top() - usuwanie karty z góry stosu kart
 
 Player:
 atrybuty:
-cards_in_hand
-name
+vector<unique_ptr<Card>> cards_in_hand - karty na ręce
+string name - nazwa gracza
 metody:
-say_makao
-set_name
-get_name
-get_hand_size
-add_to_hand
-play_a_card
+string say_makao() - zwraca string mówiący makao z nazwą gracza
+void set_name(string new_name) - ustawia name
+string get_name() const - zwraca name
+size_t get_hand_size() - zwraca ilość kart na ręce
+void add_to_hand(unique_ptr<Card> card) - dodaje kartę do ręki
+unique_ptr<Card> play_a_card(int id) - zwraca zagraną kartę oraz usuwa ją z ręki
 
 Game:
 atrybuty:
@@ -85,6 +94,10 @@ stack
 metody:
 start_game
 forceNextPlayerToDraw
+
+Wyjątki:
+InvalidCardValueException - Zła wartość karty
+InvalidSuitException - Zły suit
 
 Podział obowiązków:
 Backend: Bartłomiej Chojnowski
@@ -109,7 +122,4 @@ Milestones:
 Możliwość rozegrania gry
 Możliowość rozegrania gry z GUI
 
-1-Kier
-2-Karo
-3-Trefl
-4-Pik
+

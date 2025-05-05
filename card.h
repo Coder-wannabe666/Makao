@@ -11,7 +11,7 @@ class InvalidCardValueException : public std::exception {
         const char* what() const noexcept override;
     };
 
-    class InvalidSuitException : public std::exception {
+class InvalidSuitException : public std::exception {
     public:
         const char* what() const noexcept override;
     };
