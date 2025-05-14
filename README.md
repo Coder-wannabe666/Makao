@@ -36,32 +36,53 @@ void Card2::executeEffect(Game& game){
 void set_Val(int val) = delete;
 
 Card_3, dziedziczy po Card
+Value = 3
 metody:
-add_3
+void Card3::executeEffect(Game& game){
+    game.forceNextPlayerToDraw(3);
+}
 
 Card_4, dziedziczy po Card
+Value = 4
 metody:
-stop
+void Card4::executeEffect(Game& game){
+    game.StopQueue();
+}
 
 Jack, dziedziczy po Card
+Value = 11
 metody:
-request
+void Jack::executeEffect(Game& game){
+    game.request_card();
+}
 
 Queen, dziedziczy po Card
+Value = 12
 metody:
-cancel
+void Queen::executeEffect(Game& game){
+    game.all_on_queen();
+}
 
-King_Red, dziedziczy po Card
-metody:
-add_5_forward
+King, dziedziczy po Card
+Value = 13
 
-King_Black, dziedziczy po Card
+King_Red, dziedziczy po King
 metody:
-add_5_backward
+void King_red::executeEffect(Game& game){
+    game.five_forward();
+}
+
+King_Black, dziedziczy po King
+metody:
+void King_black::executeEffect(Game& game){
+    game.five_backward();
+}
 
 Ace, dziedziczy po Card
 metody:
-change_color
+void Ace::executeEffect(Game& game){
+    game.change_color();
+}
 
 Card_stack:
 atrybuty:
@@ -93,7 +114,12 @@ players
 stack
 metody:
 start_game
-forceNextPlayerToDraw
+int forceNextPlayerToDraw(int cards);
+void StopQueue();
+void all_on_queen();
+void five_forward();
+void five_backward();
+void change_color();
 
 Wyjątki:
 InvalidCardValueException - Zła wartość karty
@@ -111,6 +137,7 @@ Zrobienie wstępnej klasy Player
 Zrobienie wstępnej klasy Cardstack
 Dodanie róznych klas dziedziczących po Card
 Uzupełnienie Player i Cardstack
+Rozszerzenie klasy Game
 Frontend:
 Rozszerzenie klasy Game
 Wyświetlenie karty
