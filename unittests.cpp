@@ -9,7 +9,6 @@
 
 using namespace std;
 
-
 TEST(BasicCardTest, InitializationAndDefaults) {
     BasicCard<5, Suit::Kier> card;
     ASSERT_EQ(card.returnVal(), 5);
@@ -158,6 +157,8 @@ TEST_F(CardStackTest, SetAndGetCardStack) {
     ASSERT_EQ(retrieved_stack.size(), 2);
     ASSERT_EQ(retrieved_stack[0]->returnVal(), 10);
 }
+
+
 
 int main(int argc, char **argv) {
     testing::InitGoogleTest(&argc, argv);

@@ -1,6 +1,5 @@
 #pragma once
 #include "cards.h"
-#include "game.h"
 #include <vector>
 #include <memory>
 #include <string>
@@ -17,8 +16,8 @@ class Player{
     string say_makao();
     void set_name(string new_name);
     string get_name() const;
-    size_t get_hand_size();
+    size_t get_hand_size() const;
     void add_to_hand(unique_ptr<Card> card);
-    unique_ptr<Card> play_a_card(int id);
+    unique_ptr<Card> play_a_card(size_t id);
 
 };

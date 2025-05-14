@@ -12,6 +12,7 @@ void CardStack::setCardStack(vector<unique_ptr<Card>> array_){
 vector<unique_ptr<Card>> CardStack::getCardStack(){
     return move(this->cards_in_stack);
 }
+
 void CardStack::add_card(unique_ptr<Card> card){
     this->cards_in_stack.push_back(move(card));
 }

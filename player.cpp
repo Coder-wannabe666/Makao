@@ -24,7 +24,7 @@ void Player::add_to_hand(unique_ptr<Card> card){
     this->cards_in_hand.push_back(move(card));
 }
 
-unique_ptr<Card> Player::play_a_card(int id){
+unique_ptr<Card> Player::play_a_card(size_t id){
     if (id >= this->get_hand_size()) {
         throw out_of_range("Wrong id");
     }
@@ -34,6 +34,6 @@ unique_ptr<Card> Player::play_a_card(int id){
     return card;
 }
 
-size_t Player::get_hand_size(){
+size_t Player::get_hand_size() const{
     return cards_in_hand.size();
 }
