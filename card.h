@@ -1,7 +1,7 @@
 #pragma once
 #include <iostream>
 #include <stdexcept>
-
+#include <memory>
 
 using namespace std;
 
@@ -37,6 +37,7 @@ public:
     void set_Val(int value);
 
     virtual void executeEffect(class Game& game) = 0;
+    virtual std::unique_ptr<Card> clone() const = 0;
 
 };
 

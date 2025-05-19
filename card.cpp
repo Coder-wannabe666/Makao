@@ -1,6 +1,7 @@
 #include <iostream>
 #include "card.h"
 #include <stdexcept>
+#include <memory>
 
 using namespace std;
 

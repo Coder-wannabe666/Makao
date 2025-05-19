@@ -136,6 +136,10 @@ TEST_F(CardStackTest, GetCardByIdReturnsCorrectCard) {
     auto retrieved_card = stack.get_card_by_id(0);
     ASSERT_EQ(retrieved_card->returnVal(), 5);
     ASSERT_EQ(stack.get_stack_size(), 1);
+
+    auto retrieved_card2 = stack.get_card_by_id(0);
+    ASSERT_EQ(retrieved_card2->returnVal(), 5);
+    ASSERT_EQ(stack.get_stack_size(), 1);
 }
 
 TEST_F(CardStackTest, DeleteFromTopRemovesFirstCard) {
@@ -156,6 +160,11 @@ TEST_F(CardStackTest, SetAndGetCardStack) {
 
     ASSERT_EQ(retrieved_stack.size(), 2);
     ASSERT_EQ(retrieved_stack[0]->returnVal(), 10);
+
+    auto retrieved_stack2 = stack.getCardStack();
+    ASSERT_EQ(retrieved_stack2.size(), 2);
+    ASSERT_EQ(retrieved_stack2[0]->returnVal(), 10);
+
 }
 
 

@@ -32,3 +32,39 @@ void King_black::executeEffect(Game& game){
 void Ace::executeEffect(Game& game){
     game.change_color();
 }
+
+std::unique_ptr<Card> Card2::clone() const{
+    return std::make_unique<Card2>(*this);
+};
+
+std::unique_ptr<Card> Card3::clone() const{
+    return std::make_unique<Card3>(*this);
+};
+
+std::unique_ptr<Card> Card4::clone() const{
+    return std::make_unique<Card4>(*this);
+};
+
+std::unique_ptr<Card> Jack::clone() const{
+    return std::make_unique<Jack>(*this);
+};
+
+std::unique_ptr<Card> Queen::clone() const{
+    return std::make_unique<Queen>(*this);
+};
+
+std::unique_ptr<Card> King_black::clone() const{
+    return std::make_unique<King_black>(*this);
+};
+
+std::unique_ptr<Card> King_red::clone() const{
+    return std::make_unique<King_red>(*this);
+};
+
+std::unique_ptr<Card> Ace::clone() const{
+    return std::make_unique<Ace>(*this);
+};
+
+std::unique_ptr<Card> TestCard::clone() const{
+    return std::make_unique<TestCard>(*this);
+};

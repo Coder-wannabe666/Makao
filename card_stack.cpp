@@ -2,6 +2,7 @@
 #include "vector"
 #include "memory"
 #include "card_stack.h"
+#include "card.h"
 
 using namespace std;
 
@@ -10,7 +11,11 @@ void CardStack::setCardStack(vector<unique_ptr<Card>> array_){
 }
 
 vector<unique_ptr<Card>> CardStack::getCardStack(){
-    return move(this->cards_in_stack);
+    vector<unique_ptr<Card>> new_vec;
+    for(auto& pointer : cards_in_stack){
+        new_vec.push_back(pointer->clone());
+    }
+    return new_vec;
 }
 
 void CardStack::add_card(unique_ptr<Card> card){
@@ -29,7 +34,7 @@ unique_ptr<Card> CardStack::delete_by_id(int id){
 
 unique_ptr<Card> CardStack::get_card_by_id(int id){
     auto it = cards_in_stack.begin() + id;
-    unique_ptr<Card> card = move(*it);
+    unique_ptr<Card> card = (*it)->clone();
     return card;
 }
 

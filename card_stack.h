@@ -2,6 +2,7 @@
 #include "cards.h"
 #include "vector"
 #include "memory"
+#include "card.h"
 
 class CardStack{
     private:

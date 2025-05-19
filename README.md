@@ -16,16 +16,23 @@ Suit returnSuit() - zwraca suit
 void set_Suit(Suit suit_set) - ustawia suit
 void set_Val(int value) - ustawia wartość karty
 virtual void executeEffect(class Game& game) = 0 - wywołuje efekt
+virtual std::unique_ptr<Card> clone() const = 0; - klonuje pointer
 
 TestCard, dziedziczy po Card
 klasa testowa
 void executeEffect(Game& game) override {} -pusty execute effect
+std::unique_ptr<Card> TestCard::clone() const{
+    return std::make_unique<TestCard>(*this);
+}; - klonuje pointer
 
 BasicCard, dziedziczy po Card
 template <int Value, Suit SuitType> - template do tworzenia BasicCard
 Value od 5 do 10
 metody:
 void executeEffect(class Game& game) override {} - pusty execute effect
+std::unique_ptr<Card> BasicCard::clone() const{
+    return std::make_unique<TestCard>(*this);
+}; - klonuje pointer
 
 Card_2, dziedziczy po Card
 Value = 2
@@ -34,6 +41,10 @@ void Card2::executeEffect(Game& game){
     game.forceNextPlayerToDraw(2);
 } - wywołanie forceNextPlayerToDraw
 void set_Val(int val) = delete;
+std::unique_ptr<Card> Card2::clone() const{
+    return std::make_unique<Card2>(*this);
+}; - klonuje pointer
+
 
 Card_3, dziedziczy po Card
 Value = 3
@@ -41,6 +52,9 @@ metody:
 void Card3::executeEffect(Game& game){
     game.forceNextPlayerToDraw(3);
 }
+std::unique_ptr<Card> Card3::clone() const{
+    return std::make_unique<Card3>(*this);
+}; - klonuje pointer
 
 Card_4, dziedziczy po Card
 Value = 4
@@ -48,6 +62,9 @@ metody:
 void Card4::executeEffect(Game& game){
     game.StopQueue();
 }
+std::unique_ptr<Card> Card4::clone() const{
+    return std::make_unique<Card4>(*this);
+}; - klonuje pointer
 
 Jack, dziedziczy po Card
 Value = 11
@@ -55,6 +72,9 @@ metody:
 void Jack::executeEffect(Game& game){
     game.request_card();
 }
+std::unique_ptr<Card> Jack::clone() const{
+    return std::make_unique<Jack>(*this);
+}; - klonuje pointer
 
 Queen, dziedziczy po Card
 Value = 12
@@ -62,6 +82,9 @@ metody:
 void Queen::executeEffect(Game& game){
     game.all_on_queen();
 }
+std::unique_ptr<Card> Queen::clone() const{
+    return std::make_unique<Queen>(*this);
+}; - klonuje pointer
 
 King, dziedziczy po Card
 Value = 13
@@ -71,18 +94,27 @@ metody:
 void King_red::executeEffect(Game& game){
     game.five_forward();
 }
+std::unique_ptr<Card> King_red::clone() const{
+    return std::make_unique<King_red>(*this);
+}; - klonuje pointer
 
 King_Black, dziedziczy po King
 metody:
 void King_black::executeEffect(Game& game){
     game.five_backward();
 }
+std::unique_ptr<Card> King_black::clone() const{
+    return std::make_unique<King_black>(*this);
+}; - klonuje pointer
 
 Ace, dziedziczy po Card
 metody:
 void Ace::executeEffect(Game& game){
     game.change_color();
 }
+std::unique_ptr<Card> Ace::clone() const{
+    return std::make_unique<Ace>(*this);
+}; - klonuje pointer
 
 Card_stack:
 atrybuty:
