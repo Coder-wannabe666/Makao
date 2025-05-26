@@ -3,6 +3,8 @@
 #include "memory"
 #include "card_stack.h"
 #include "card.h"
+#include <random>
+#include <algorithm>
 
 using namespace std;
 
@@ -47,4 +49,10 @@ unique_ptr<Card> CardStack::delete_from_the_top(){
     unique_ptr<Card> card = move(*it);
     cards_in_stack.erase(it);
     return card;
+}
+
+void CardStack::shuffle_stack() {
+    std::random_device rd;
+    std::mt19937 g(rd());
+    std::shuffle(cards_in_stack.begin(), cards_in_stack.end(), g);
 }

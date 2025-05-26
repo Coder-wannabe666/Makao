@@ -19,5 +19,7 @@ class Player{
     size_t get_hand_size() const;
     void add_to_hand(unique_ptr<Card> card);
     unique_ptr<Card> play_a_card(size_t id);
+    unique_ptr<Card> get_card_by_id(size_t id);
+    Card& peek_card(size_t id) const;
 
 };

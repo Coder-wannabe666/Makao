@@ -39,6 +39,8 @@ public:
     virtual void executeEffect(class Game& game) = 0;
     virtual std::unique_ptr<Card> clone() const = 0;
 
+    string valueToString() const;
+    string suitToString() const;
 };
 
 

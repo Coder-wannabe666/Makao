@@ -47,3 +47,23 @@ void Card::set_Val(int val) {
     }
     this->value = val;
 }
+
+string Card::valueToString() const {
+    switch(value) {
+        case 1: return "As";
+        case 11: return "Walet";
+        case 12: return "Dama";
+        case 13: return "Król";
+        default: return std::to_string(value);
+    }
+}
+
+string Card::suitToString() const {
+    switch(suit) {
+        case Suit::Karo: return "Karo";
+        case Suit::Kier: return "Kier";
+        case Suit::Pik: return "Pik";
+        case Suit::Trefl: return "Trefl";
+        default: return "Unknown";
+    }
+}

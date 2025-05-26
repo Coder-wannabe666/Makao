@@ -15,4 +15,5 @@ class CardStack{
         unique_ptr<Card> get_card_by_id(int id);
         size_t get_stack_size() const;
         unique_ptr<Card> delete_from_the_top();
+        void shuffle_stack();
 };
