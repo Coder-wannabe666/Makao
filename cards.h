@@ -4,7 +4,7 @@
 
 template <int Value, Suit SuitType>
 class BasicCard : public Card {
-    static_assert(Value >= 5 && Value <= 10, "BasicCard value must be between 5 and 10");
+    static_assert(Value >= 5 && Value <= 10 || Value == 13, "BasicCard value must be between 5 and 10");
     public:
     BasicCard() : Card(SuitType, Value) {}
     void executeEffect(Game& game) override {}

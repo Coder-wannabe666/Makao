@@ -12,13 +12,27 @@ using namespace std;
 class Game{
     public:
         vector<unique_ptr<class Player>> players;
-        CardStack cardstack;
+        CardStack deck;
+        CardStack stack;
+        int current_player_index;
+        int current_value;
+        Suit current_suit;
+        int state_of_game;
 
-        int forceNextPlayerToDraw(int cards);
+        void startGame(vector<unique_ptr<class Player>>&& players_tab);
+        void forceNextPlayerToDraw(int cards);
         void stopQueue();
         void request_card();
         void all_on_queen();
         void five_forward();
         void five_backward();
         void change_color();
+        void reshuffle();
+        bool play_card(Card& card);
+        void is_finished();
+        void print_active_player_hand();
+        void print_active_card();
+        int print_actions();
+        void next_player();
+        void draw_card();
 };

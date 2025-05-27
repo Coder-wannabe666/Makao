@@ -37,3 +37,13 @@ unique_ptr<Card> Player::play_a_card(size_t id){
 size_t Player::get_hand_size() const{
     return cards_in_hand.size();
 }
+
+unique_ptr<Card> Player::get_card_by_id(size_t id){
+    auto it = cards_in_hand.begin() + id;
+    unique_ptr<Card> card = (*it)->clone();
+    return card;
+}
+
+Card& Player::peek_card(size_t id) const {
+    return *cards_in_hand.at(id);
+}
