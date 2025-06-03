@@ -41,6 +41,7 @@ public:
 
     string valueToString() const;
     string suitToString() const;
+    string toString() const;
 };
 
 

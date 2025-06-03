@@ -18,6 +18,7 @@ class Game{
         int current_value;
         Suit current_suit;
         int state_of_game;
+        int request = 0;
 
         void startGame(vector<unique_ptr<class Player>>&& players_tab);
         void forceNextPlayerToDraw(int cards);
@@ -32,7 +33,9 @@ class Game{
         void is_finished();
         void print_active_player_hand();
         void print_active_card();
-        int print_actions();
+        void print_actions();
         void next_player();
         void draw_card();
+        Player& get_current_player();
+        void change_current_card();
 };
