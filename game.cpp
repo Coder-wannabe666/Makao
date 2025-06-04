@@ -150,7 +150,7 @@ void Game::five_backward(){
     int index = (current_player_index - 1 + players.size()) % players.size();
     for (int i = 1; i <= 5; ++i){
         if (deck.getCardStack().empty()) reshuffle();
-        players[index]->add_to_hand(move(deck.delete_from_the_top())); 
+        players[index]->add_to_hand(move(deck.delete_from_the_top()));
     }
     cout << "\nGracz " << players[index]->get_name() << " dobiera 5 kart\n";
 };

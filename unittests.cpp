@@ -168,6 +168,153 @@ TEST_F(CardStackTest, SetAndGetCardStack) {
 }
 
 
+TEST(EffectCardsTest, Card2Effect) {
+    Game game;
+    vector<unique_ptr<Player>> players;
+    players.push_back(make_unique<Player>("Player1"));
+    players.push_back(make_unique<Player>("Player2"));
+
+    vector<unique_ptr<Card>> deckCards;
+    for (int i = 0; i < 10; ++i) {
+        deckCards.push_back(make_unique<TestCard>(Suit::Kier, 5));
+    }
+    game.deck.setCardStack(move(deckCards));
+    game.players = move(players);
+    game.current_player_index = 0;
+
+    size_t initialHandSize = game.players[1]->get_hand_size();
+
+    Card2 card(Suit::Kier);
+    card.executeEffect(game);
+
+    EXPECT_EQ(game.players[1]->get_hand_size(), initialHandSize + 2);
+}
+
+TEST(EffectCardsTest, Card3Effect) {
+    Game game;
+    vector<unique_ptr<Player>> players;
+    players.push_back(make_unique<Player>("Player1"));
+    players.push_back(make_unique<Player>("Player2"));
+
+    vector<unique_ptr<Card>> deckCards;
+    for (int i = 0; i < 10; ++i) {
+        deckCards.push_back(make_unique<TestCard>(Suit::Karo, 5));
+    }
+    game.deck.setCardStack(move(deckCards));
+    game.players = move(players);
+    game.current_player_index = 0;
+
+    size_t initialHandSize = game.players[1]->get_hand_size();
+
+    Card3 card(Suit::Karo);
+    card.executeEffect(game);
+
+    EXPECT_EQ(game.players[1]->get_hand_size(), initialHandSize + 3);
+}
+
+TEST(EffectCardsTest, Card4Effect) {
+    Game game;
+    vector<unique_ptr<Player>> players;
+    players.push_back(make_unique<Player>("Player1"));
+    players.push_back(make_unique<Player>("Player2"));
+    game.players = move(players);
+    game.current_player_index = 0;
+
+    Card4 card(Suit::Trefl);
+    card.executeEffect(game);
+    game.next_player();
+    EXPECT_EQ(game.current_player_index, 0);
+}
+
+TEST(EffectCardsTest, JackEffect) {
+    Game game;
+    vector<unique_ptr<Player>> players;
+    players.push_back(make_unique<Player>("Player1"));
+    players.push_back(make_unique<Player>("Player2"));
+    game.players = move(players);
+    game.current_player_index = 0;
+
+    stringstream input("8");
+    streambuf* origCin = cin.rdbuf(input.rdbuf());
+
+    Jack card(Suit::Pik);
+    card.executeEffect(game);
+
+    cin.rdbuf(origCin);
+
+    EXPECT_EQ(game.current_value, 8);
+}
+
+TEST(EffectCardsTest, QueenEffect) {
+    Game game;
+    Queen card(Suit::Kier);
+    card.executeEffect(game);
+    EXPECT_EQ(game.current_value, 12);
+}
+
+TEST(EffectCardsTest, KingRedEffect) {
+    Game game;
+    vector<unique_ptr<Player>> players;
+    players.push_back(make_unique<Player>("Player1"));
+    players.push_back(make_unique<Player>("Player2"));
+
+    vector<unique_ptr<Card>> deckCards;
+    for (int i = 0; i < 10; ++i) {
+        deckCards.push_back(make_unique<TestCard>(Suit::Kier, 5));
+    }
+    game.deck.setCardStack(move(deckCards));
+    game.players = move(players);
+    game.current_player_index = 0;
+
+    size_t initialHandSize = game.players[1]->get_hand_size();
+
+    King_red card;
+    card.executeEffect(game);
+
+    EXPECT_EQ(game.players[1]->get_hand_size(), initialHandSize + 5);
+}
+
+TEST(EffectCardsTest, KingBlackEffect) {
+    Game game;
+    vector<unique_ptr<Player>> players;
+    players.push_back(make_unique<Player>("Player1"));
+    players.push_back(make_unique<Player>("Player2"));
+    players.push_back(make_unique<Player>("Player3"));
+
+    vector<unique_ptr<Card>> deckCards;
+    for (int i = 0; i < 10; ++i) {
+        deckCards.push_back(make_unique<TestCard>(Suit::Kier, 5));
+    }
+    game.deck.setCardStack(move(deckCards));
+    game.players = move(players);
+    game.current_player_index = 1;
+
+    size_t initialHandSize = game.players[0]->get_hand_size();
+
+    King_black card;
+    card.executeEffect(game);
+
+    EXPECT_EQ(game.players[0]->get_hand_size(), initialHandSize + 5);
+}
+
+TEST(EffectCardsTest, AceEffect) {
+    Game game;
+    vector<unique_ptr<Player>> players;
+    players.push_back(make_unique<Player>("Player1"));
+    game.players = move(players);
+    game.current_player_index = 0;
+
+    stringstream input("3");
+    streambuf* origCin = cin.rdbuf(input.rdbuf());
+
+    Ace card(Suit::Trefl);
+    card.executeEffect(game);
+
+    cin.rdbuf(origCin);
+
+    EXPECT_EQ(game.current_suit, Suit::Trefl);
+}
+
 
 int main(int argc, char **argv) {
     testing::InitGoogleTest(&argc, argv);
