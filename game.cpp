@@ -107,54 +107,64 @@ void Game::startGame(vector<unique_ptr<class Player>>&& players_tab) {
 
 
 void Game::forceNextPlayerToDraw(int cards){
-    int index = (current_player_index == players.size()) ? 0 : current_player_index + 1;
+    int index = (current_player_index + 1) % players.size();
     for (int i = 1; i <= cards; ++i){
         if (deck.getCardStack().empty()) reshuffle();
-        players[index]->add_to_hand(move(*deck.getCardStack().begin()));
-        deck.delete_from_the_top();
+        players[index]->add_to_hand(move(deck.delete_from_the_top()));
     }
+    cout << "\nGracz " << players[index]->get_name() << " dobiera " << cards <<" kart\n";
 }
 
 void Game::stopQueue(){
-    current_player_index = (current_player_index == players.size()) ? 0 : current_player_index + 1;
+    current_player_index = (current_player_index + 1) % players.size();
+    cout << "\nGracz " << get_current_player().get_name() << " został zablokowany\n";
 }
 
 void Game::request_card(){
-
+    int value;
+    std::cout << "Wybierz karte: 5, 6, 7, 8, 9, 10\n";
+    std::cin >> value;
+    if (value < 5 || value > 10){
+        throw InvalidCardValueException();
+    }
+    current_value = value;
+    current_suit = Suit(0);
+    request = players.size();
+    cout << get_current_player().get_name() << " żąda " << value << "\n";
 };
-
 
 void Game::all_on_queen(){
     current_value = 12;
 };
 
 void Game::five_forward(){
-    int index = (current_player_index == players.size()) ? 0 : current_player_index + 1;
+    int index = (current_player_index + 1) % players.size();
     for (int i = 1; i <= 5; ++i){
         if (deck.getCardStack().empty()) reshuffle();
-        players[index]->add_to_hand(std::move(*deck.getCardStack().begin()));
-        deck.delete_from_the_top();
+        players[index]->add_to_hand(move(deck.delete_from_the_top()));
     }
+    cout << "\nGracz " << players[index]->get_name() << " dobiera 5 kart\n";
 };
 
 void Game::five_backward(){
-    int index = (current_player_index == 0) ? players.size() : current_player_index - 1;
+    int index = (current_player_index - 1 + players.size()) % players.size();
     for (int i = 1; i <= 5; ++i){
         if (deck.getCardStack().empty()) reshuffle();
-        players[index]->add_to_hand(std::move(*deck.getCardStack().begin()));
-        deck.delete_from_the_top();
+        players[index]->add_to_hand(move(deck.delete_from_the_top())); 
     }
+    cout << "\nGracz " << players[index]->get_name() << " dobiera 5 kart\n";
 };
 
 void Game::change_color(){
     int suit;
-    std::cout << "Choose suit: Kier(1), Karo(2), Trefl(3), Pik(4)\n";
+    std::cout << "Wybierz kolor: Kier(1), Karo(2), Trefl(3), Pik(4)\n";
     std::cin >> suit;
     if (suit < 1 || suit > 4){
         throw InvalidSuitException();
     }
     current_value = 0;
     current_suit = Suit(suit);
+    cout << get_current_player().get_name() << " żąda " << suit << "\n";
 };
 
 void Game::reshuffle(){
@@ -180,38 +190,44 @@ void Game::is_finished(){
 
 void Game::print_active_player_hand() {
     Player& player = *players[current_player_index];
-    cout << "Karty gracza " << player.get_name() << ":\n";
 
     for (size_t i = 1; i <= player.get_hand_size(); ++i) {
         const auto& card = player.get_card_by_id(i-1);
-        cout << i << ". " << card->valueToString() << " " << card->suitToString() << "\n";
+        cout << i << ". " << card->toString() << "\n";
     }
+    cout << player.get_hand_size() + 1 << ". Cofnij\n";
 }
 
 void Game::print_active_card(){
-    cout << "Karta na stole: " << stack.getCardStack().back()->valueToString()
-        << " " << stack.getCardStack().back()->suitToString() << "\n";
+    cout << "Karta na stole: " << stack.getCardStack().back()->toString() << "\n\n";
 }
 
-int Game::print_actions(){
+void Game::print_actions(){
     cout << "-------------------\n";
+    cout << "Tura gracza " << get_current_player().get_name() << "\n\n";
     print_active_card();
-    cout << "0. Zakończ turę\n";
-    print_active_player_hand();
-    int number = players[current_player_index]->get_hand_size();
-    int draw = number + 1;
-    int sayMakao = number + 2;
-    cout << draw << ". Dobierz kartę\n";
-    cout << sayMakao << ". Powiedz makao\n";
-    return sayMakao;
+    cout << "1. Zagraj kartę\n";
+    cout << "2. Dobierz kartę\n";
+    cout << "3. Powiedz makao\n";
 }
 
 void Game::next_player(){
-    current_player_index = (current_player_index == players.size()) ? 0 : current_player_index + 1;
+    is_finished();
+    current_player_index = (current_player_index + 1) % players.size();
+    if(request > 0) request -= 1;
 }
 
 void Game::draw_card(){
     if (deck.getCardStack().empty()) reshuffle();
     players[current_player_index]->add_to_hand(move(*deck.getCardStack().begin()));
     deck.delete_from_the_top();
+}
+
+Player& Game::get_current_player(){
+    return *players[current_player_index];
+}
+
+void Game::change_current_card(){
+    current_value == stack.getCardStack().back()->returnVal();
+    current_suit == stack.getCardStack().back()->returnSuit();
 }

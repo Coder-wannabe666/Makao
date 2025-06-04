@@ -67,3 +67,7 @@ string Card::suitToString() const {
         default: return "Unknown";
     }
 }
+
+string Card::toString() const{
+    return valueToString() + " " + suitToString();
+}

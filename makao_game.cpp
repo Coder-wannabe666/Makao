@@ -25,36 +25,58 @@ int main() {
     Game makao;
     makao.startGame(move(players));
     while(makao.state_of_game == 0){
-        int number_of_actions = makao.print_actions();
+        makao.print_actions();
         int action;
         cin >> action;
-        if(action < 0 || action > number_of_actions){
+        if(action < 1 || action > 3){
             cout << "Zła akcja. Wybierz jeszcze raz\n";
-            makao.print_actions();
-        }
-        else if(action == 0){
-            makao.is_finished();
-            makao.next_player();
             continue;
         }
-        else if(action == number_of_actions - 1){
+        else if(action == 2){
             makao.draw_card();
+            if(makao.request == 0){
+                makao.change_current_card();
+            }
             makao.next_player();
         }
-        else if(action == number_of_actions){
-            if(makao.players[makao.current_player_index]->get_hand_size() == 1){
-                makao.players[makao.current_player_index]->say_makao();
+        else if(action == 3){
+            if(makao.get_current_player().get_hand_size() == 1){
+                makao.get_current_player().say_makao();
             }
             else cout << "Nie masz jednej karty.\n";
         }
         else{
-            Card& preview = makao.players[makao.current_player_index]->peek_card(action - 1);
-            if (makao.play_card(preview)){
-                unique_ptr<Card> card = makao.players[makao.current_player_index]->play_a_card(action - 1);
-                makao.stack.add_card(move((card)));
-                makao.stack.getCardStack().back()->executeEffect(makao);
+            cout << "Którą kartę chcesz zagrać:\n";
+            makao.print_active_player_hand();
+            int card_number;
+            cin.clear();
+            cin >> card_number;
+            if(card_number == makao.get_current_player().get_hand_size() + 1){
+                continue;
             }
-            else cout << "Nie możesz zagrać tej karty\n";
+            else if(card_number < 1 || card_number > makao.get_current_player().get_hand_size()){
+                cout << "Nie masz takiej karty\n";
+                continue;
+            }
+            else{
+                Card& preview = makao.get_current_player().peek_card(card_number - 1);
+                if (makao.play_card(preview)){
+                    unique_ptr<Card> card = makao.get_current_player().play_a_card(card_number - 1);
+                    makao.stack.add_card(move((card)));
+                    if(makao.request == 0){
+                        makao.change_current_card();
+                    }
+                    makao.stack.getCardStack().back()->executeEffect(makao);
+                    makao.next_player();
+                }
+                else{
+                    cout << "Nie możesz zagrać tej karty\n";
+                };
+            }
+            
         }
     }
+    unique_ptr<Player> winner = move(makao.players[(makao.current_player_index - 1 + players.size()) % players.size()]);
+    cout << "Gratulacje wygrywa gracz " << winner->get_name();
+    return 0;
 }
